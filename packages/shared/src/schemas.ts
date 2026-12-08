@@ -109,7 +109,7 @@ export type CakeInput = z.output<typeof cakeInputSchema>;
 export const reviewSchema = z.object({
   name: z.string().trim().min(2, 'Add your name.').max(60, 'Keep the name to 60 characters.'),
   rating: z.coerce
-  .number({ error: 'Choose a star rating.' })
+    .number({ error: 'Choose a star rating.' })
     .int()
     .min(1, 'Choose a star rating.')
     .max(5, 'Choose a star rating.'),
@@ -127,10 +127,7 @@ export const reviewUpdateSchema = z
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to update.');
 
-const categoryBlurbSchema = z
-  .string()
-  .trim()
-  .max(200, 'Keep the description to 200 characters.');
+const categoryBlurbSchema = z.string().trim().max(200, 'Keep the description to 200 characters.');
 
 export const categoryInputSchema = z.object({
   name: z.string().trim().min(2, 'Add a name.').max(60, 'Keep the name to 60 characters.'),
