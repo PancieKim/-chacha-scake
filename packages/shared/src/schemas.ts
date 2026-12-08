@@ -26,10 +26,10 @@ const formBoolean = z.preprocess(
  */
 export function createQuoteRequestSchema(today: () => string = () => todayInNairobi()) {
   return z.object({
-    occasion: z.enum(OCCASIONS, { errorMap: () => ({ message: 'Choose an occasion.' }) }),
+    occasion: z.enum(OCCASIONS, { error: 'Choose an occasion.' }),
     tiers: z.coerce.number().int().min(1).max(3).default(1),
     flavour: z.string().trim().min(1, 'Choose a flavour.').max(80),
-    colour: z.enum(COLOUR_NAMES, { errorMap: () => ({ message: 'Choose a main colour.' }) }),
+    colour: z.enum(COLOUR_NAMES, { error: 'Choose a main colour.' }),
     inscription: z.string().trim().max(60, 'Keep the inscription to 60 characters.').default(''),
     neededOn: z
       .string()
@@ -109,7 +109,7 @@ export type CakeInput = z.output<typeof cakeInputSchema>;
 export const reviewSchema = z.object({
   name: z.string().trim().min(2, 'Add your name.').max(60, 'Keep the name to 60 characters.'),
   rating: z.coerce
-    .number({ invalid_type_error: 'Choose a star rating.' })
+    .number({ error: 'Choose a star rating.' })
     .int()
     .min(1, 'Choose a star rating.')
     .max(5, 'Choose a star rating.'),
@@ -127,12 +127,19 @@ export const reviewUpdateSchema = z
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to update.');
 
+const categoryBlurbSchema = z.string().trim().max(200, 'Keep the description to 200 characters.');
+
 export const categoryInputSchema = z.object({
   name: z.string().trim().min(2, 'Add a name.').max(60, 'Keep the name to 60 characters.'),
-  blurb: z.string().trim().max(200, 'Keep the description to 200 characters.').default(''),
+  blurb: categoryBlurbSchema.default(''),
 });
-export const categoryUpdateSchema = categoryInputSchema.partial();
 
+export const categoryUpdateSchema = z
+  .object({
+    name: categoryInputSchema.shape.name.optional(),
+    blurb: categoryBlurbSchema.optional(),
+  })
+  .refine((v) => Object.keys(v).length > 0, 'Nothing to update.');
 export const moveSchema = z.object({ direction: z.enum(['up', 'down']) });
 
 export const passwordChangeSchema = z

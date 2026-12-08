@@ -20,7 +20,7 @@ const envSchema = z.object({
   /** Public origin of the site, no trailing slash. Used for canonical URLs, sitemap and emails. */
   SITE_URL: z.string().url().default('http://localhost:5173'),
   /** false = "preview": noindex everywhere and robots.txt blocks all. true = live and indexable. */
-  SEO_INDEXING: bool.default('false'),
+  SEO_INDEXING: bool.default(false),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters').optional(),
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().min(12, 'ADMIN_PASSWORD must be at least 12 characters').optional(),
