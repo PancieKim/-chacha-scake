@@ -1,0 +1,41 @@
+{
+  "name": "chachas-cakes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "@chacha'scakes: custom cakes, bouquets and baking classes. React + Vite storefront, NestJS API.",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:shared && concurrently -k -n api,web -c magenta,cyan \"npm run dev -w @chachas/api\" \"npm run dev -w @chachas/web\"",
+    "build:shared": "npm run build -w @chachas/shared",
+    "build": "npm run build:shared && npm run build -w @chachas/web && npm run build -w @chachas/api",
+    "start": "npm run start -w @chachas/api",
+    "typecheck": "npm run build:shared && npm run typecheck -w @chachas/web && npm run typecheck -w @chachas/api",
+    "test": "npm run build:shared && npm test -w @chachas/shared && npm test -w @chachas/api && npm test -w @chachas/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "npm run db:generate -w @chachas/api",
+    "db:migrate": "npm run db:migrate -w @chachas/api",
+    "db:seed": "npm run db:seed -w @chachas/api",
+    "postinstall": "npm run build:shared",
+    "start:prod": "npm run start:prod -w @chachas/api",
+    "db:seed:prod": "npm run db:seed:prod -w @chachas/api",
+    "mail:test": "npm run mail:test -w @chachas/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-prettier": "^10.1.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

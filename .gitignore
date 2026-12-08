@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+.DS_Store
+
+# Runtime data and customer uploads
+apps/api/uploads/
+apps/api/.data/
+
+# Build and editor files
+.vite/
+tsconfig.tsbuildinfo
+.idea/
+.vscode/

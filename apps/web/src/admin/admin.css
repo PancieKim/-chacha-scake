@@ -1,0 +1,188 @@
+.adm {
+  min-height: 100vh;
+  background: var(--ivory);
+  color: var(--cocoa);
+}
+.adm header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.adm .bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 56px;
+}
+.adm .bar nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.adm .bar nav a {
+  padding: 8px 14px;
+  border-radius: 99px;
+  text-decoration: none;
+  font: 500 0.85rem Inter;
+}
+.adm .bar nav a[aria-current='page'] {
+  background: var(--cocoa);
+  color: var(--ivory);
+}
+.adm main {
+  padding: 28px 0 80px;
+}
+.adm h1 {
+  font-size: 2rem;
+}
+.adm .tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.adm .tab {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 7px 14px;
+  text-decoration: none;
+  font: 500 0.82rem Inter;
+  background: var(--card);
+}
+.adm .tab[aria-current='true'] {
+  background: var(--cocoa);
+  color: var(--ivory);
+}
+.adm .list {
+  display: grid;
+  gap: 10px;
+}
+.adm .row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+.adm .row small {
+  color: var(--char);
+}
+.adm .badge {
+  display: inline-block;
+  border-radius: 99px;
+  padding: 3px 10px;
+  font: 600 0.7rem Inter;
+  background: var(--blush2);
+  color: var(--rose);
+}
+.adm .badge.quoted {
+  background: var(--champ);
+  color: var(--cocoa);
+}
+.adm .badge.confirmed {
+  background: #dcefd9;
+  color: #2c6a2c;
+}
+.adm .badge.closed {
+  background: #eee;
+  color: #666;
+}
+.adm .badge.draft {
+  background: #eee;
+  color: #666;
+}
+.adm .badge.published {
+  background: #dcefd9;
+  color: #2c6a2c;
+}
+.adm .panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.adm dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+  margin: 0;
+}
+.adm dt {
+  color: var(--char);
+  font-size: 0.82rem;
+}
+.adm dd {
+  margin: 0;
+}
+.adm .pics {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.adm .pics img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.adm .grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+.adm .cake {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.adm .cake img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+}
+.adm .cake div {
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+.adm .login {
+  max-width: 380px;
+  margin: 12vh auto;
+}
+.adm .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.adm .check input {
+  width: auto;
+}
+.adm table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.adm td,
+.adm th {
+  padding: 8px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.adm td input {
+  padding: 8px 10px;
+}
+.adm .actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
